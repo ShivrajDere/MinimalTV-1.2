@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.minimal.tvlauncher'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.minimal.tvlauncher"
+        minSdk 26
+        targetSdk 34
+        versionCode 3
+        versionName "1.2"
+    }
+
+    // Fixed key, so every new build installs over the old one (the GitHub runner's debug key changes each time).
+    signingConfigs {
+        release {
+            storeFile file('minimaltv.keystore')
+            storePassword 'minimaltv123'
+            keyAlias 'minimaltv'
+            keyPassword 'minimaltv123'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// No third-party libraries on purpose: tiny APK, no background network use.
+dependencies {
+}

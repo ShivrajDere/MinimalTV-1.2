@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Minimal TV</string>
+    <string name="home_service_name">Minimal TV Home button</string>
+    <string name="home_service_desc">Makes the Home button on your remote open Minimal TV and shows the Minimal TV volume bar on top of other apps. It only watches the Home and volume keys, reads no screen content and uses no network.</string>
+</resources>
